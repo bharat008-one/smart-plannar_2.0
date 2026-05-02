@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner — Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <h2>Study <span>Planner</span></h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="planner.html" class="active">Planner</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="container">
+    <h1>Your Tasks 📝</h1>
+    <p>Add your study tasks, set a deadline, and mark them done as you go.</p>
+
+    <div class="divider"></div>
+
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter task name…">
+      <input type="date" id="deadlineInput">
+      <button class="btn-add" onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <div class="filter-row">
+      <input type="text" id="searchInput" placeholder="🔍  Search tasks…" onkeyup="searchTask()">
+      <select id="filter" onchange="filterTask()">
+        <option value="all">All Tasks</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <p>Overall Progress</p>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </div>
+
+    <ul id="taskList">
+      <li class="empty-msg" id="emptyMsg">No tasks yet. Add one above ☝️</li>
+    </ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
